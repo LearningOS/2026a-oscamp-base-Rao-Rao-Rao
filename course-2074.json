@@ -2,8 +2,8 @@
   "schema": 1,
   "courseId": 2074,
   "repository": "LearningOS/2026a-oscamp-base-Rao-Rao-Rao",
-  "commit": "c18b307407bcc68ad55cedd5f8f919a3c050a87a",
-  "score": 95,
+  "commit": "1574e800eb51b16dae530adcf05bcc22ec5a327a",
+  "score": 100,
   "totalScore": 100,
   "exercises": [
     {
@@ -100,9 +100,9 @@
     {
       "name": "rwlock",
       "max": 5,
-      "score": 0,
-      "status": "timeout",
-      "exitCode": 124
+      "score": 5,
+      "status": "pass",
+      "exitCode": 0
     },
     {
       "name": "stack_coroutine",
@@ -176,7 +176,7 @@
     }
   ],
   "student": "Rao-Rao-Rao",
-  "runId": "38899726410",
+  "runId": "52098806581",
   "runAttempt": "1",
   "upload": {
     "status": "pending"
