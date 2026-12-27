@@ -95,7 +95,11 @@ impl<T> RwLock<T> {
                 std::hint::spin_loop();
                 continue;
             }
-            if self.state.compare_exchange(WRITER_WAITING, WRITER_HOLDING, Ordering::AcqRel, Ordering::Acquire).is_ok() {
+            // A previous writer may have released both bits (HOLDING | WAITING),
+            // leaving state == 0; accept either 0 or WRITER_WAITING here.
+            if self.state.compare_exchange(WRITER_WAITING, WRITER_HOLDING, Ordering::AcqRel, Ordering::Acquire).is_ok()
+                || self.state.compare_exchange(0, WRITER_HOLDING, Ordering::AcqRel, Ordering::Acquire).is_ok()
+            {
                 return RwLockWriteGuard { lock: self };
             }
         }

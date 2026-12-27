@@ -136,13 +136,15 @@ pub unsafe fn syscall3(id: usize, arg0: usize, arg1: usize, arg2: usize) -> isiz
 
 #[cfg(all(target_arch = "aarch64", target_os = "linux"))]
 pub unsafe fn syscall3(id: usize, arg0: usize, arg1: usize, arg2: usize) -> isize {
-    // TODO: Implement aarch64 syscall using core::arch::asm!
-    // Hints:
-    //   - "svc #0" instruction
-    //   - in("x8") id
-    //   - inlateout("x0") arg0 => ret
-    //   - in("x1") arg1, in("x2") arg2
-    todo!()
+    let ret: isize;
+    core::arch::asm!(
+        "svc #0",
+        in("x8") id,
+        inlateout("x0") arg0 => ret,
+        in("x1") arg1,
+        in("x2") arg2,
+    );
+    ret
 }
 
 // Non-Linux platforms: provide a stub so the code compiles
